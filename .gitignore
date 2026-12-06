@@ -122,3 +122,6 @@ cert1.pem
 chain1.pem
 fullchain1.pem
 privkey1.pem
+
+# TLS certificate copies made by launch_and_monitor.sh
+certs/

@@ -1,0 +1,19 @@
+[Unit]
+Description=Fruit Classifier (gunicorn, HTTPS on port 5000)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=bitnami
+Group=bitnami
+WorkingDirectory=/home/bitnami/FruitClassifier
+# One worker: TensorFlow plus the model needs most of the server's memory.
+# The long timeout covers the worker loading TensorFlow on startup.
+ExecStart=/home/bitnami/.local/bin/gunicorn --workers 1 --timeout 180 \
+    --certfile certs/fullchain.pem --keyfile certs/privkey.pem \
+    --bind 0.0.0.0:5000 app:app
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

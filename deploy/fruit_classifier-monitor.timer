@@ -1,0 +1,9 @@
+[Unit]
+Description=Run the Fruit Classifier health check every 20 minutes
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=20min
+
+[Install]
+WantedBy=timers.target

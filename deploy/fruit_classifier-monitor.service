@@ -1,0 +1,7 @@
+[Unit]
+Description=Fruit Classifier certificate sync and health check
+After=fruit_classifier.service
+
+[Service]
+Type=oneshot
+ExecStart=/home/bitnami/FruitClassifier/launch_and_monitor.sh
